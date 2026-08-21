@@ -1,3 +1,20 @@
+const countdownTarget = new Date("2026-08-27T14:00:00+02:00");
+
+function countdown(){
+ const el=document.querySelector("#countdown");
+ let diff=countdownTarget.getTime()-Date.now();
+ if(diff<=0){
+   el.textContent="00:00:00";
+   document.querySelector(".countdown-label").textContent="URLAUB BEGONNEN";
+   return;
+ }
+ const days=Math.floor(diff/86400000); diff%=86400000;
+ const hours=Math.floor(diff/3600000); diff%=3600000;
+ const minutes=Math.floor(diff/60000); diff%=60000;
+ const seconds=Math.floor(diff/1000);
+ el.textContent=`${days}T ${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+}
+
 const weatherUrl="https://api.open-meteo.com/v1/forecast?latitude=47.5774&longitude=10.7338&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&timezone=Europe%2FBerlin&forecast_days=1";
 const cams={
  camping:"https://webcam.camping-brunnen.de/",
@@ -14,4 +31,4 @@ document.querySelector("#tegelCam").onload=()=>document.querySelector("#tegelFal
 document.querySelector("#campingCam").onerror=()=>document.querySelector("#campingFallback").innerHTML="<strong>Camping-Webcam nicht direkt erreichbar</strong><span>Bitte auf das Bild klicken, um die Original-Webcam zu öffnen.</span>";
 document.querySelector("#tegelCam").onerror=()=>document.querySelector("#tegelFallback").innerHTML="<strong>Tegelberg-Webcam nicht direkt erreichbar</strong><span>Bitte auf das Bild klicken, um die Original-Webcam zu öffnen.</span>";
 document.querySelector("#refresh").onclick=()=>{loadCams();weather();};
-loadCams();weather();clock();setInterval(clock,1000);setInterval(loadCams,5*60*1000);setInterval(weather,10*60*1000);
+loadCams();weather();clock();countdown();setInterval(clock,1000);setInterval(countdown,1000);setInterval(loadCams,5*60*1000);setInterval(weather,10*60*1000);

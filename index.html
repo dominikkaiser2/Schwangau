@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102331">
+<title>Schwangau • Alpen Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-overlay">
+    <div class="brand">
+      <div class="eyebrow">ALPEN • SCHWANGAU</div>
+      <h1>Schwangau</h1>
+      <p>Webcams & Wetter live</p>
+    </div>
+    <div class="now">
+      <span id="date">--</span>
+      <strong id="clock">--:--</strong>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="weather">
+    <div class="section-title">
+      <div><span class="eyebrow">AKTUELL</span><h2>Wetter in Schwangau</h2></div>
+      <a href="https://www.wetter.com/deutschland/schwangau/DE0009661.html" target="_blank" rel="noopener">wetter.com ↗</a>
+    </div>
+    <div class="weather-panel">
+      <div class="weather-copy">
+        <div class="weather-icon">🌦️</div>
+        <div>
+          <div class="weather-note">Aktuelle Wetterdaten</div>
+          <div class="weather-name">Schwangau</div>
+          <div class="weather-sub">Live-Ansicht von wetter.com</div>
+        </div>
+      </div>
+      <div class="weather-frame">
+        <iframe src="https://www.wetter.com/deutschland/schwangau/DE0009661.html" title="Wetter Schwangau" loading="eager"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="cams">
+    <div class="section-title">
+      <div><span class="eyebrow">LIVE</span><h2>Webcams</h2></div>
+      <button id="refresh">↻ Aktualisieren</button>
+    </div>
+
+    <div class="cam-grid">
+      <article class="cam">
+        <div class="cam-head">
+          <div><span class="tag">FORGGENSEE</span><h3>Camping Brunnen</h3><p>Live-Webcam</p></div>
+          <a href="https://www.camping-brunnen.de/webcam" target="_blank" rel="noopener">↗</a>
+        </div>
+        <div class="cam-frame"><iframe src="https://www.camping-brunnen.de/webcam" title="Camping Brunnen Webcam" loading="eager"></iframe></div>
+      </article>
+
+      <article class="cam">
+        <div class="cam-head">
+          <div><span class="tag">TEGELBERG</span><h3>Tegelberg</h3><p>Bergstation · 1.730 m</p></div>
+          <a href="https://www.bergfex.de/tegelberg-ostallgaeu/webcams/c1449/" target="_blank" rel="noopener">↗</a>
+        </div>
+        <div class="cam-frame"><iframe src="https://www.bergfex.de/tegelberg-ostallgaeu/webcams/c1449/" title="Tegelberg Webcam" loading="eager"></iframe></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="info">
+    <div><span>📍</span><b>Schwangau</b><small>Allgäu · Bayern</small></div>
+    <div><span>🏔️</span><b>Tegelberg</b><small>1.730 m</small></div>
+    <div><span>🔄</span><b>Auto-Refresh</b><small>alle 5 Minuten</small></div>
+  </section>
+</main>
+
+<footer>
+  <span>Schwangau Alpen Dashboard</span>
+  <span>Stand: <b id="updated">--:--:--</b></span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
